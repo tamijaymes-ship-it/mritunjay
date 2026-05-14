@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>#𝗠𝗥𝗜𝗧𝗨𝗡𝗝𝗔𝗬 - Eternal</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      min-width: 100%;
+      min-height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: -1;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 60px 20px;
+      height: 100%;
+      overflow-y: auto;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 40px 30px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      text-align: center;
+      max-width: 800px;
+      width: 100%;
+      animation: fadeIn 1.5s ease forwards;
+      margin-bottom: 30px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .profile-pic {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #fff;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.1em;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .info-box {
+      text-align: left;
+      margin-top: 25px;
+    }
+
+    .info-box h2 {
+      font-size: 1.5em;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #fff;
+      padding-bottom: 5px;
+    }
+
+    .info-box ul {
+      list-style: none;
+      padding: 0;
+      line-height: 1.8;
+    }
+
+    .info-box ul li::before {
+      content: "› ";
+      color: #00c6ff;
+    }
+
+    .telegram-btn {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 12px 25px;
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      border: none;
+      border-radius: 50px;
+      color: white;
+      font-size: 1.1em;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px #00c6ff;
+    }
+
+    .telegram-btn:hover {
+      background: linear-gradient(135deg, #0072ff, #00c6ff);
+      transform: scale(1.05);
+      box-shadow: 0 0 20px #00c6ff;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 0.9em;
+      color: #ccc;
+    }
+
+    /* Game Section Styles */
+    .game-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .game-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      margin-bottom: 15px;
+    }
+
+    .game-stats {
+      display: flex;
+      gap: 20px;
+    }
+
+    .game-btn {
+      padding: 8px 16px;
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      border: none;
+      border-radius: 20px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .game-btn:hover {
+      background: linear-gradient(135deg, #0072ff, #00c6ff);
+      transform: scale(1.05);
+    }
+
+    .memory-game {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .memory-card {
+      aspect-ratio: 1;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.5s;
+      position: relative;
+    }
+
+    .memory-card.flip {
+      transform: rotateY(180deg);
+    }
+
+    .memory-card .front-face,
+    .memory-card .back-face {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      backface-visibility: hidden;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+
+    .memory-card .front-face {
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      transform: rotateY(180deg);
+    }
+
+    .memory-card .back-face {
+      background: rgba(255, 255, 255, 0.2);
+      backface-visibility: hidden;
+    }
+
+    .memory-card.matched {
+      visibility: hidden;
+    }
+
+    /* Bhagavad Gita Section Styles */
+    .gita-container {
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .slok-container {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 15px;
+      padding: 25px;
+      margin: 20px 0;
+      border: 1px solid rgba(0, 255, 200, 0.3);
+      box-shadow: 0 0 15px rgba(0, 255, 200, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .slok-container:hover {
+      box-shadow: 0 0 25px rgba(0, 255, 200, 0.4);
+      transform: translateY(-5px);
+    }
+
+    .slok-sanskrit {
+      font-size: 1.8em;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      font-weight: bold;
+      color: #00ffcc;
+      text-shadow: 0 0 10px #00ffcc, 0 0 20px #00ffcc, 0 0 30px #00ffcc;
+      font-family: 'Sanskrit Text', 'Noto Sans Devanagari', serif;
+    }
+
+    .slok-translation {
+      font-size: 1.2em;
+      line-height: 1.6;
+      margin-bottom: 15px;
+      font-style: italic;
+      color: #ffffff;
+    }
+
+    .slok-explanation {
+      font-size: 1em;
+      line-height: 1.5;
+      margin-bottom: 15px;
+      color: #cccccc;
+    }
+
+    .slok-reference {
+      font-size: 1em;
+      color: #00ffcc;
+      margin-bottom: 20px;
+      text-shadow: 0 0 5px #00ffcc;
+    }
+
+    .gita-btn {
+      padding: 12px 25px;
+      background: linear-gradient(135deg, #00ffcc, #00b38f);
+      border: none;
+      border-radius: 50px;
+      color: #003329;
+      font-size: 1.1em;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px #00ffcc;
+      margin: 10px 5px;
+    }
+
+    .gita-btn:hover {
+      background: linear-gradient(135deg, #00b38f, #00ffcc);
+      transform: scale(1.05);
+      box-shadow: 0 0 25px #00ffcc;
+      color: #000;
+    }
+
+    .chapter-nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .chapter-btn {
+      padding: 8px 15px;
+      background: rgba(0, 255, 200, 0.2);
+      border: 1px solid rgba(0, 255, 200, 0.3);
+      border-radius: 20px;
+      color: #00ffcc;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .chapter-btn:hover, .chapter-btn.active {
+      background: rgba(0, 255, 200, 0.4);
+      box-shadow: 0 0 10px #00ffcc;
+    }
+
+    /* Tabs for switching between content */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 12px 24px;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      border-radius: 8px 8px 0 0;
+      color: white;
+      cursor: pointer;
+      margin: 0 5px;
+      transition: all 0.3s ease;
+    }
+
+    .tab-btn.active {
+      background: rgba(255, 255, 255, 0.2);
+      border-bottom: 2px solid #00c6ff;
+    }
+
+    .tab-content {
+      width: 100%;
+    }
+
+    .content {
+      display: none;
+    }
+
+    .content.active {
+      display: block;
+    }
+
+    @media (max-width: 600px) {
+      .tabs {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .tab-btn {
+        margin: 5px 0;
+        width: 200px;
+        border-radius: 8px;
+      }
+      
+      .tab-btn.active {
+        border-bottom: 2px solid #00c6ff;
+        border-radius: 8px 8px 0 0;
+      }
+      
+      .slok-sanskrit {
+        font-size: 1.4em;
+      }
+      
+      .chapter-nav {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Background Video -->
+  <video autoplay muted loop>
+    <source src="bg.mp4" type="video/mp4" />
+    Your browser does not support HTML5 video.
+  </video>
+  <div class="overlay"></div>
+
+  <!-- Content -->
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="profile">Profile</button>
+      <button class="tab-btn" data-tab="game">Memory Game</button>
+      <button class="tab-btn" data-tab="gita">Bhagavad Gita</button>
+    </div>
+
+    <div class="tab-content">
+      <!-- Profile Content -->
+      <div class="content active" id="profile-content">
+        <div class="card">
+          <img src="file.png" alt="#𝗠𝗥𝗜𝗧𝗨𝗡𝗝𝗔𝗬" class="profile-pic" />
+          <h1>#𝗠𝗥𝗜𝗧𝗨𝗡𝗝𝗔𝗬</h1>
+          <p>Hii I'm #𝗠𝗥𝗜𝗧𝗨𝗡𝗝𝗔𝗬 - visoid owner ,  building bots ,websites and social media tools to grow your page | Normal python developer seeking for more advance things !!</p>
+
+          <div class="info-box">
+            <h2>About Me</h2>
+            <ul>
+              <li><strong>Country:</strong> INDIA 🇮🇳</li>
+              <li><strong>Age:</strong> 18</li>
+              <li><strong>From:</strong> Uttar Pradesh 🦚</li>
+              <li><strong>Telegram username:</strong> @TheThinkingSpace1 | #𝗠𝗥𝗜𝗧𝗨𝗡𝗝𝗔𝗬</li>
+            </ul>
+          </div>
+
+          <div class="info-box">
+            <h2>Skills 👨‍💻</h2>
+            <ul>
+              <li>Python developer and bots building</li>
+              <li>Social media automation python tools</li>
+              <li>Web Developer UI designer</li>
+              <li>Telegram powerfull bots</li>
+            </ul>
+          </div>
+
+          <a href="https://t.me/TheThinkingSpace1" class="telegram-btn" target="_blank">Join my #𝗠𝗥𝗜𝗧𝗨𝗡𝗝𝗔𝗬 Community 🦚</a>
+        </div>
+      </div>
+
+      <!-- Game Content -->
+      <div class="content" id="game-content">
+        <div class="card">
+          <h1>Memory Match Game</h1>
+          <p>Test your memory by matching pairs of cards. Flip two cards at a time to find matches!</p>
+          
+          <div class="game-container">
+            <div class="game-header">
+              <div class="game-stats">
+                <div>Moves: <span id="moves">0</span></div>
+                <div>Matches: <span id="matches">0</span>/8</div>
+              </div>
+              <button class="game-btn" id="reset-game">Reset Game</button>
+            </div>
+            
+            <div class="memory-game" id="memory-game">
+              <!-- Cards will be generated by JavaScript -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bhagavad Gita Content -->
+      <div class="content" id="gita-content">
+        <div class="card">
+          <h1>Bhagavad Gita Wisdom</h1>
+          <p>Discover eternal wisdom from the Bhagavad Gita. Each slok (verse) offers guidance for life.</p>
+          
+          <div class="chapter-nav">
+            <button class="chapter-btn active" data-chapter="all">All Chapters</button>
+            <button class="chapter-btn" data-chapter="2">Chapter 2</button>
+            <button class="chapter-btn" data-chapter="3">Chapter 3</button>
+            <button class="chapter-btn" data-chapter="4">Chapter 4</button>
+            <button class="chapter-btn" data-chapter="9">Chapter 9</button>
+            <button class="chapter-btn" data-chapter="12">Chapter 12</button>
+            <button class="chapter-btn" data-chapter="18">Chapter 18</button>
+          </div>
+          
+          <div class="gita-container">
+            <div class="slok-container">
+              <div class="slok-sanskrit" id="slok-text">
+                <!-- Slok will be loaded by JavaScript -->
+              </div>
+              <div class="slok-translation" id="slok-translation">
+                <!-- Translation will be loaded by JavaScript -->
+              </div>
+              <div class="slok-explanation" id="slok-explanation">
+                <!-- Explanation will be loaded by JavaScript -->
+              </div>
+              <div class="slok-reference" id="slok-reference">
+                <!-- Reference will be loaded by JavaScript -->
+              </div>
+            </div>
+            
+            <button class="gita-btn" id="new-slok">New Slok</button>
+            <button class="gita-btn" id="share-slok">Share Slok</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>© 2025 #𝗠𝗥𝗜𝗧𝗨𝗡𝗝𝗔𝗬. All rights reserved.</footer>
+  </div>
+
+  <script>
+    // Tab functionality
+    document.querySelectorAll('.tab-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        // Remove active class from all tabs and content
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.content').forEach(content => content.classList.remove('active'));
+        
+        // Add active class to clicked tab
+        button.classList.add('active');
+        
+        // Show corresponding content
+        const tabName = button.getAttribute('data-tab');
+        document.getElementById(`${tabName}-content`).classList.add('active');
+      });
+    });
+
+    // Memory Game
+    const gameContainer = document.getElementById('memory-game');
+    const movesElement = document.getElementById('moves');
+    const matchesElement = document.getElementById('matches');
+    const resetButton = document.getElementById('reset-game');
+    
+    let moves = 0;
+    let matchedPairs = 0;
+    let hasFlippedCard = false;
+    let lockBoard = false;
+    let firstCard, secondCard;
+    
+    // Emoji symbols for the cards
+    const emojis = ['🐍', '🤖', '🚀', '💻', '🌐', '📱', '🔧', '⚡'];
+    
+    // Create the game cards
+    function createGame() {
+      const cards = [...emojis, ...emojis]; // Duplicate for pairs
+      cards.sort(() => Math.random() - 0.5); // Shuffle
+      
+      gameContainer.innerHTML = '';
+      
+      cards.forEach((emoji, index) => {
+        const card = document.createElement('div');
+        card.classList.add('memory-card');
+        card.dataset.emoji = emoji;
+        
+        const frontFace = document.createElement('div');
+        frontFace.classList.add('front-face');
+        frontFace.textContent = emoji;
+        
+        const backFace = document.createElement('div');
+        backFace.classList.add('back-face');
+        backFace.textContent = '?';
+        
+        card.appendChild(frontFace);
+        card.appendChild(backFace);
+        
+        card.addEventListener('click', flipCard);
+        gameContainer.appendChild(card);
+      });
+      
+      resetGameStats();
+    }
+    
+    function flipCard() {
+      if (lockBoard) return;
+      if (this === firstCard) return;
+      if (this.classList.contains('matched')) return;
+      
+      this.classList.add('flip');
+      
+      if (!hasFlippedCard) {
+        // First click
+        hasFlippedCard = true;
+        firstCard = this;
+        return;
+      }
+      
+      // Second click
+      secondCard = this;
+      moves++;
+      movesElement.textContent = moves;
+      
+      checkForMatch();
+    }
+    
+    function checkForMatch() {
+      let isMatch = firstCard.dataset.emoji === secondCard.dataset.emoji;
+      
+      if (isMatch) {
+        disableCards();
+        matchedPairs++;
+        matchesElement.textContent = matchedPairs;
+        
+        if (matchedPairs === emojis.length) {
+          setTimeout(() => {
+            alert(`Congratulations! You won in ${moves} moves!`);
+          }, 500);
+        }
+      } else {
+        unflipCards();
+      }
+    }
+    
+    function disableCards() {
+      firstCard.classList.add('matched');
+      secondCard.classList.add('matched');
+      firstCard.removeEventListener('click', flipCard);
+      secondCard.removeEventListener('click', flipCard);
+      
+      resetBoard();
+    }
+    
+    function unflipCards() {
+      lockBoard = true;
+      
+      setTimeout(() => {
+        firstCard.classList.remove('flip');
+        secondCard.classList.remove('flip');
+        
+        resetBoard();
+      }, 1000);
+    }
+    
+    function resetBoard() {
+      [hasFlippedCard, lockBoard] = [false, false];
+      [firstCard, secondCard] = [null, null];
+    }
+    
+    function resetGameStats() {
+      moves = 0;
+      matchedPairs = 0;
+      movesElement.textContent = moves;
+      matchesElement.textContent = matchedPairs;
+      resetBoard();
+    }
+    
+    resetButton.addEventListener('click', createGame);
+    
+    // Initialize the game when page loads
+    createGame();
+
+    // Bhagavad Gita Sloks
+    const sloks = [
+      {
+        text: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥",
+        translation: "You have the right to perform your prescribed duties, but you are not entitled to the fruits of your actions.",
+        explanation: "Focus on your actions without attachment to outcomes, and never be motivated by the results nor avoid taking action.",
+        reference: "Bhagavad Gita 2.47",
+        chapter: 2
+      },
+      {
+        text: "योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय।\nसिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते॥",
+        translation: "Perform your duty equipoised, O Arjuna, abandoning all attachment to success or failure.",
+        explanation: "Such equanimity of mind in both success and failure is called yoga, which leads to inner peace and spiritual growth.",
+        reference: "Bhagavad Gita 2.48",
+        chapter: 2
+      },
+      {
+        text: "विद्याविनयसम्पन्ने ब्राह्मणे गवि हस्तिनि।\nशुनि चैव श्वपाके च पण्डिताः समदर्शिनः॥",
+        translation: "The humble sages see with equal vision a learned Brahmin, a cow, an elephant, a dog, and a dog-eater.",
+        explanation: "Those with true wisdom perceive the same divine essence in all beings, regardless of their external forms or social positions.",
+        reference: "Bhagavad Gita 5.18",
+        chapter: 5
+      },
+      {
+        text: "यदा यदा हि धर्मस्य ग्लानिर्भवति भारत।\nअभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम्॥",
+        translation: "Whenever there is a decline in righteousness and an increase in unrighteousness, O Arjuna, at that time I manifest Myself on earth.",
+        explanation: "The Divine incarnates in every age to protect the virtuous, destroy evil, and reestablish the principles of righteousness.",
+        reference: "Bhagavad Gita 4.7",
+        chapter: 4
+      },
+      {
+        text: "मन्मना भव मद्भक्तो मद्याजी मां नमस्कुरु।\nमामेवैष्यसि सत्यं ते प्रतिजाने प्रियोऽसि मे॥",
+        translation: "Always think of Me, become My devotee, worship Me and offer your homage unto Me.",
+        explanation: "Thus you will come to Me without fail. I promise you this because you are My very dear friend.",
+        reference: "Bhagavad Gita 18.65",
+        chapter: 18
+      },
+      {
+        text: "अनन्याश्चिन्तयन्तो मां ये जनाः पर्युपासते।\nतेषां नित्याभियुक्तानां योगक्षेमं वहाम्यहम्॥",
+        translation: "For those who always worship Me with exclusive devotion, meditating on My transcendental form, I carry what they lack and preserve what they have.",
+        explanation: "The Lord personally takes charge of the welfare of those who are completely devoted to Him without any diversion.",
+        reference: "Bhagavad Gita 9.22",
+        chapter: 9
+      },
+      {
+        text: "क्लैब्यं मा स्म गमः पार्थ नैतत्त्वय्युपपद्यते।\nक्षुद्रं हृदयदौर्बल्यं त्यक्त्वोत्तिष्ठ परन्तप॥",
+        translation: "Do not yield to this impotence, O Arjuna, for it does not befit you. Abandon this petty weakness of heart and arise, O chastiser of enemies!",
+        explanation: "Arjuna is encouraged to overcome his momentary weakness and fulfill his duty as a warrior, with strength and determination.",
+        reference: "Bhagavad Gita 2.3",
+        chapter: 2
+      },
+      {
+        text: "श्रेयान्स्वधर्मो विगुणः परधर्मात्स्वनुष्ठितात्।\nस्वधर्मे निधनं श्रेयः परधर्मो भयावहः॥",
+        translation: "It is far better to perform one's natural prescribed duty, though tinged with faults, than to perform another's prescribed duty, though perfectly.",
+        explanation: "Following one's own path, even imperfectly, is superior to following another's path perfectly, as imitation is dangerous and unsustainable.",
+        reference: "Bhagavad Gita 3.35",
+        chapter: 3
+      },
+      {
+        text: "ये यथा मां प्रपद्यन्ते तांस्तथैव भजाम्यहम्।\nमम वर्त्मानुवर्तन्ते मनुष्याः पार्थ सर्वशः॥",
+        translation: "However men approach Me, even so do I reward them; My path do men follow in all things, O Arjuna.",
+        explanation: "The Divine reciprocates with everyone according to their approach and surrender, welcoming all paths that lead to spiritual realization.",
+        reference: "Bhagavad Gita 4.11",
+        chapter: 4
+      },
+      {
+        text: "अपि चेत्सुदुराचारो भजते मामनन्यभाक्।\nसाधुरेव स मन्तव्यः सम्यग्व्यवसितो हि सः॥",
+        translation: "Even if the most sinful person worships Me with exclusive devotion, he should be considered righteous, for he has rightly resolved.",
+        explanation: "The power of sincere devotion can transform even the most sinful person, as the right intention and surrender purify the heart.",
+        reference: "Bhagavad Gita 9.30",
+        chapter: 9
+      },
+      {
+        text: "मत्कर्मकृन्मत्परमो मद्भक्तः सङ्गवर्जितः।\nनिर्वैरः सर्वभूतेषु यः स मामेति पाण्डव॥",
+        translation: "That devotee of Mine who is free from envy, who is a friend to all living entities, who has no egoism—he certainly comes to Me, O Pandava.",
+        explanation: "The qualities of a true devotee include working for the Divine, being free from envy, friendly to all beings, and without false ego.",
+        reference: "Bhagavad Gita 11.55",
+        chapter: 11
+      },
+      {
+        text: "समोऽहं सर्वभूतेषु न मे द्वेष्योऽस्ति न प्रियः।\nये भजन्ति तु मां भक्त्या मयि ते तेषु चाप्यहम्॥",
+        translation: "I am equal to all beings. No one is hateful or dear to Me. But those who worship Me with devotion are in Me, and I am also in them.",
+        explanation: "While the Divine is impartial to all, there is a special reciprocal relationship with those who offer loving devotion.",
+        reference: "Bhagavad Gita 9.29",
+        chapter: 9
+      }
+    ];
+
+    // Chapter filter functionality
+    let currentChapter = 'all';
+    document.querySelectorAll('.chapter-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.chapter-btn').forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+        currentChapter = button.getAttribute('data-chapter');
+        displayRandomSlok();
+      });
+    });
+
+    // Display a random slok
+    function displayRandomSlok() {
+      let filteredSloks = sloks;
+      
+      if (currentChapter !== 'all') {
+        filteredSloks = sloks.filter(slok => slok.chapter == currentChapter);
+      }
+      
+      if (filteredSloks.length === 0) {
+        // If no sloks found for the selected chapter, show all
+        filteredSloks = sloks;
+      }
+      
+      const randomIndex = Math.floor(Math.random() * filteredSloks.length);
+      const slok = filteredSloks[randomIndex];
+      
+      document.getElementById('slok-text').textContent = slok.text;
+      document.getElementById('slok-translation').textContent = slok.translation;
+      document.getElementById('slok-explanation').textContent = slok.explanation;
+      document.getElementById('slok-reference').textContent = slok.reference;
+    }
+
+    // Share functionality
+    document.getElementById('share-slok').addEventListener('click', () => {
+      const slokText = document.getElementById('slok-text').textContent;
+      const slokReference = document.getElementById('slok-reference').textContent;
+      
+      const shareText = `${slokText}\n\n- ${slokReference}\n\nShared via #ADITYA's Website`;
+      
+      if (navigator.share) {
+        navigator.share({
+          title: 'Bhagavad Gita Wisdom',
+          text: shareText,
+          url: window.location.href
+        })
+        .catch(error => {
+          console.log('Error sharing:', error);
+        });
+      } else {
+        // Fallback for browsers that don't support Web Share API
+        navigator.clipboard.writeText(shareText)
+          .then(() => {
+            alert('Slok copied to clipboard!');
+          })
+          .catch(err => {
+            console.error('Failed to copy: ', err);
+          });
+      }
+    });
+
+    // Event listener for new slok button
+    document.getElementById('new-slok').addEventListener('click', displayRandomSlok);
+
+    // Display a slok when the page loads
+    displayRandomSlok();
+  </script>
+</body>
+</html>
